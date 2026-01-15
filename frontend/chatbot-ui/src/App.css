@@ -1,0 +1,214 @@
+/* Page background: full-screen, centered content */
+.app-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: #020617; /* zinc-950-like */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Main card */
+.chat-card {
+  width: 100%;
+  max-width: 32rem; /* ~max-w-lg */
+  background: #09090b; /* zinc-900-ish */
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .chat-card {
+    padding: 1.5rem;
+  }
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.chat-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+@media (min-width: 640px) {
+  .chat-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Messages box */
+.chat-messages {
+  height: 24rem; /* h-96 */
+  overflow-y: auto;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #18181b; /* zinc-900 border */
+  background: #020617;
+}
+
+/* Scrollbar small & subtle */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 999px;
+}
+
+/* Message layout */
+.message-row {
+  display: flex;
+  margin-bottom: 0.75rem;
+}
+
+.message-row-user {
+  justify-content: flex-end;
+}
+
+.message-row-ai {
+  justify-content: flex-start;
+}
+
+/* Bubbles */
+.message-bubble {
+  max-width: 70%;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.bubble-user {
+  background: #2563eb; /* blue-600 */
+  color: #f9fafb;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.bubble-ai {
+  background: #27272a; /* zinc-700 */
+  color: #f9fafb;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.bubble-loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ===== INPUT AREA ===== */
+
+/* Row containing input box + send button (always side-by-side) */
+.chat-input-row {
+  display: flex;
+  flex-direction: row;     /* always horizontal */
+  gap: 0.5rem;            /* space between input and button */
+  align-items: center;    /* vertically center both */
+}
+
+
+@media (min-width: 640px) {
+  .chat-input-row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Text input */
+.chat-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #4b5563; /* gray-600 */
+  background: #020617;
+  color: #f9fafb;
+  font-size: 0.875rem;
+}
+
+.chat-input::placeholder {
+  color: #6b7280;
+}
+
+.chat-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #3b82f6; /* blue-500 ring */
+}
+
+/* Send button with gradient like Tailwind example */
+.chat-send-button {
+  margin-left: 0; /* overridden on desktop via flex gap */
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background-image: linear-gradient(to right, #6366f1, #ec4899); /* indigo->pink */
+  color: #f9fafb;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+@media (min-width: 640px) {
+  .chat-send-button {
+    font-size: 1rem;
+  }
+}
+
+.chat-send-button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.chat-send-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.chat-send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== SCHEDULE FORMATTING ===== */
+
+/* Container for schedule messages */
+.schedule-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Space between schedule blocks */
+.schedule-spacer {
+  height: 12px;
+}
+
+/* Each Pomodoro/break session */
+.schedule-block {
+  padding: 8px 0;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Regular text in schedule (questions, comments) */
+.schedule-text {
+  padding: 4px 0;
+  line-height: 1.5;
+}
