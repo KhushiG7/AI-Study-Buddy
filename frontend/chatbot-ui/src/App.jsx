@@ -53,8 +53,7 @@ const App = () => {
         minute: '2-digit',
         hour12: true
       });
-      
-      const response = await fetch(`http://localhost:8000/chat/`, {
+      const response = await fetch(`https://ai-study-buddy-krck.onrender.com`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
